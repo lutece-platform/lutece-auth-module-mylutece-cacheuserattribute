@@ -33,8 +33,10 @@
  */
 package fr.paris.lutece.plugins.mylutece.modules.cacheuserattribute.service;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.paris.lutece.portal.business.event.LuteceUserEvent;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 
@@ -44,6 +46,7 @@ import jakarta.enterprise.event.Observes;
 @ApplicationScoped
 public class CacheUserAttributeUserListener
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /**
      * Handles user events, caching attributes on successful login
      *
@@ -53,7 +56,7 @@ public class CacheUserAttributeUserListener
     {
         if ( event.getParam( ) != null && event.getType( ) == LuteceUserEvent.EventType.LOGIN_SUCCESSFUL )
         {
-            AppLogService.debug( "listener says > {} performed : {}", event.getParam( ).getName( ), event.getType( ) );
+            LOGGER.debug( "The attributes of a user are kept after the event {}", event.getType( ) );
 
             CacheUserAttributeService.loginEvent( event );
         }
