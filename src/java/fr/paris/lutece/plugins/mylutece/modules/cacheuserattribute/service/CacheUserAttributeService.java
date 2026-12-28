@@ -41,13 +41,15 @@ import fr.paris.lutece.plugins.mylutece.modules.cacheuserattribute.business.Cach
 import fr.paris.lutece.plugins.mylutece.modules.cacheuserattribute.business.CacheUserAttributeHome;
 import fr.paris.lutece.portal.business.event.LuteceUserEvent;
 import fr.paris.lutece.portal.service.security.LuteceUser;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
 public class CacheUserAttributeService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static final String PROPERTY_CACHE_ATTRIBUTES_PREFIX = "mylutece-cacheuserattribute.attributeIds";
 
@@ -66,7 +68,7 @@ public class CacheUserAttributeService
     {
         LuteceUser user = event.getParam( );
 
-        AppLogService.debug( user.getUserInfos( ).keySet( ) );
+        LOGGER.debug( "Attributes received at the login: {}", user.getUserInfos( ).keySet( ) );
 
         boolean mustBeCached = false;
 
